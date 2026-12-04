@@ -56,6 +56,10 @@ public final class HoeAreaCalculator {
 				int offsetX = rightDir.getStepX() * w + facing.getStepX() * d;
 				int offsetZ = rightDir.getStepZ() * w + facing.getStepZ() * d;
 
+				// A wide reach can run past what is loaded around the player; reading there
+				// would load the chunk for a preview drawn every few ticks.
+				if (!world.hasChunkAt(new BlockPos(target.getX() + offsetX, baseY, target.getZ() + offsetZ))) continue;
+
 				BlockPos best = findFirstValidY(world, target.getX() + offsetX, baseY, target.getZ() + offsetZ);
 				positions.add(best);
 			}
