@@ -57,7 +57,7 @@ Hold **Sneak** to use vanilla single-block behavior.
 
 A crop that can see the sky while it rains gets extra growth rolls each time the game random-ticks it (one by default). Each extra roll is the crop's own random tick, so light, moisture and spacing still decide whether it grows: rain makes the roll come round more often, it does not make a crop in the dark grow. Snow does not count.
 
-This is now one of Pandorical's rules of the world, so it needs Pandorical on the server; Useful Hoe asks for it on, and an op can turn it and its number of extra rolls on Pandorical's page of the mod menu. What counts is the block tag `#pandorical:rain_grown`, which takes in `#useful-hoe:rain_grown`, so a mod that ships a tag file for either keeps working.
+This is now one of Pandorical's rules of the world, so it needs Pandorical on the server; Useful Hoe asks for it on, and an op can switch it off, or set its number of extra rolls (`rainGrowthTicks`, up to 8), on Pandorical's page of the mod menu. What counts is the block tag `#pandorical:rain_grown`, which takes in `#useful-hoe:rain_grown`, so a mod that ships a tag file for either keeps working.
 
 ## Whole-Plant Crops
 
