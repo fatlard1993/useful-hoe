@@ -79,7 +79,7 @@ A config file is created at `config/useful-hoe.json` on first run. With Pandoric
 | `durabilityBaseCost` | `1` | Flat durability cost per area action |
 | `durabilityPerBlock` | `1` | Additional durability cost per affected block |
 | `particlePreviewEnabled` | `true` | Show colored particle preview when holding a hoe |
-| `particleTickInterval` | `4` | Ticks between particle updates (higher = less frequent) |
+| `particleTickInterval` | `4` | Ticks between particle updates (higher = less frequent). Each dot lasts between 4 and 20 ticks, so above 4 the outline flickers |
 | `tillEnabled` | `true` | Enable area tilling |
 | `plantEnabled` | `true` | Enable area planting |
 | `bonemealEnabled` | `true` | Enable area bonemealing |

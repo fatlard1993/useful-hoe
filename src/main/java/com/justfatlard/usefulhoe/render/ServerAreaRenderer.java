@@ -30,6 +30,12 @@ import java.util.List;
 /**
  * Server-side area preview rendering using particles.
  * Sends particle packets to players holding hoes, one bundle per preview.
+ *
+ * <p>The whole outline is sent again every {@code particleTickInterval} ticks even while nothing
+ * moves, and that is the point: a client draws a dust particle of this size for between 4 and 20
+ * ticks (vanilla's 8 to 40, halved by the 0.5 scale), and the server cannot
+ * make one last longer. Sending only when the area changes would let the outline fade out under a
+ * player standing still. The default of 4 is the shortest life, so there is never a gap.
  */
 public final class ServerAreaRenderer {
 
