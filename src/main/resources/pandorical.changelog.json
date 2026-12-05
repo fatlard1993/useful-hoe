@@ -4,6 +4,11 @@
 		"It runs on the server, so a vanilla client needs nothing."
 	],
 	"versions": {
+		"1.2.9": [
+			"A wide hoe reach stops at the edge of what is loaded, instead of loading chunks past it to preview or work them.",
+			"A mod menu icon: a diamond hoe swinging into a two by two plot of farmland, ripe wheat, a sprout and a fresh-tilled block, inside the gold outline the mod's preview draws.",
+			"The readme says the preview flickers when its redraw is set above four ticks, since each dot lasts as little as four."
+		],
 		"1.2.8": [
 			"Rain growing crops moves to Pandorical as a rule of the world, which this asks on as it always was here.",
 			"An older Pandorical no longer stops the server: rain growth is left off with a warning instead of the loader refusing to start."
