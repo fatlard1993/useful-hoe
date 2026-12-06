@@ -32,6 +32,11 @@ if (!pandoricalDependency.exists()) {
 		"Pandorical stays optional at runtime; this is a build-time dependency only.")
 }
 apply from: pandoricalDependency
+// village-quests brings Pandorical into this build as a subproject, so the jar compiled against
+// here is another task's output, and Gradle will not compile against it without the order named.
+if (rootProject.findProject(':pandorical') != null) {
+	tasks.matching { it.name in ['compileJava', 'compileGametestJava'] }.configureEach { dependsOn ':pandorical:jar' }
+}
 
 // Fabric tests these predicates against the loader's *normalized* game version,
 // not Mojang's id: 26.3-snapshot-10 is compared as 26.3-alpha.10. So a floor of
