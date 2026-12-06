@@ -4,6 +4,9 @@
 		"It runs on the server, so a vanilla client needs nothing."
 	],
 	"versions": {
+		"1.2.10": [
+			"Builds against Fabric API 0.168.0 and Loader 0.20.1, the suite's pin."
+		],
 		"1.2.9": [
 			"A wide hoe reach stops at the edge of what is loaded, instead of loading chunks past it to preview or work them.",
 			"A mod menu icon: a diamond hoe swinging into a two by two plot of farmland, ripe wheat, a sprout and a fresh-tilled block, inside the gold outline the mod's preview draws.",
