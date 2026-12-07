@@ -1,5 +1,6 @@
 {
   "demo": {
+    "guide": { "name": "Farmer", "disguise": "minecraft:villager" },
     "name": "Useful Hoe",
     "icon": "minecraft:diamond_hoe",
     "about": [
