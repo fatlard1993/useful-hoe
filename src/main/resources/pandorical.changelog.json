@@ -4,6 +4,10 @@
 		"It runs on the server, so a vanilla client needs nothing."
 	],
 	"versions": {
+		"1.2.11": [
+			"Its build waits for Pandorical's jar before compiling against it: village-quests brings Pandorical in as a subproject, and Gradle refused to compile against another task's output with no order named.",
+			"The demo's guide is Farmer as a villager, where npcd is installed."
+		],
 		"1.2.10": [
 			"Builds against Fabric API 0.168.0 and Loader 0.20.1, the suite's pin."
 		],
