@@ -3,7 +3,7 @@
 	"id": "useful-hoe",
 	"version": "${version}",
 	"name": "Useful Hoe",
-	"description": "Area farming with a hoe, server side, for vanilla clients too",
+	"description": "A hoe that tills, plants and harvests a whole patch at once, with nothing needed on the client",
 	"authors": [
 		"justfatlard"
 	],
