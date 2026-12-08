@@ -121,7 +121,7 @@ public final class HarvestAction {
 		}
 
 		if (harvested > 0) {
-			world.playSound(null, pos, SoundEvents.GRASS_BREAK, SoundSource.BLOCKS, 1.0f, 1.0f);
+			world.playSound(null, pos, SoundEvents.GRASS.breakSound().orElseThrow().value(), SoundSource.BLOCKS, 1.0f, 1.0f);
 		}
 
 		return harvested > 0;
@@ -187,7 +187,7 @@ public final class HarvestAction {
 			}
 		}
 
-		world.playSound(null, cropPos, SoundEvents.CROP_BREAK, SoundSource.BLOCKS, 1.0f, 1.0f);
+		world.playSound(null, cropPos, SoundEvents.CROP_BREAK.value(), SoundSource.BLOCKS, 1.0f, 1.0f);
 		return true;
 	}
 }
