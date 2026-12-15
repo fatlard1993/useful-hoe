@@ -1,8 +1,8 @@
 {
 	"overview": [
-		"A hoe that works a patch at a time: till, plant, bonemeal and harvest a whole area with one click, with seeds or bone meal in your off hand.",
-		"It runs on the server, so a vanilla client needs nothing."
+		"A hoe that works a patch at a time: till, plant, bonemeal and harvest a whole area with one click, with seeds or bone meal in your off hand."
 	],
+	"group": "Food and farming",
 	"versions": {
 		"1.2.13": [
 			"Runs on Minecraft 26.4, and builds against Fabric API 0.169.2 and Loader 0.20.1, the suite's pin."
