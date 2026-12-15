@@ -20,8 +20,8 @@ public final class PandoricalMenu {
 			group.toggle("bonemeal", "Bonemealing", true).backedBy(p -> c().bonemealEnabled, (p, v) -> { c().bonemealEnabled = v; ModConfig.save(); });
 			group.toggle("harvest", "Harvesting", true).backedBy(p -> c().harvestEnabled, (p, v) -> { c().harvestEnabled = v; ModConfig.save(); });
 			group.toggle("preview", "Particle preview", true).describe("A hoe in hand marks in coloured dots the blocks it would work, and what it would do to each").backedBy(p -> c().particlePreviewEnabled, (p, v) -> { c().particlePreviewEnabled = v; ModConfig.save(); });
-			group.number("durabilityBase", "Durability per use", 0, 10, 1, 1).backedBy(p -> c().durabilityBaseCost, (p, v) -> { c().durabilityBaseCost = v; ModConfig.save(); });
-			group.number("durabilityPerBlock", "Durability per block", 0, 10, 1, 1).backedBy(p -> c().durabilityPerBlock, (p, v) -> { c().durabilityPerBlock = v; ModConfig.save(); });
+			group.number("durabilityBase", "Durability per use", 0, 10, 1, 1).describe("Taken from the hoe each time it works, however many blocks").backedBy(p -> c().durabilityBaseCost, (p, v) -> { c().durabilityBaseCost = v; ModConfig.save(); });
+			group.number("durabilityPerBlock", "Durability per block", 0, 10, 1, 1).describe("Taken as well for each block it works").backedBy(p -> c().durabilityPerBlock, (p, v) -> { c().durabilityPerBlock = v; ModConfig.save(); });
 			// Rain growth lives in Pandorical now, as a rule of the world; asked on, as it always was here.
 			// A Pandorical from before the rules has no such call, and is left to run without it.
 			try {
