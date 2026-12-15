@@ -5,7 +5,7 @@
 	"group": "Food and farming",
 	"versions": {
 		"1.2.13": [
-			"Runs on Minecraft 26.4, and builds against Fabric API 0.169.2 and Loader 0.20.1, the suite's pin."
+			"Runs on Minecraft 26.4."
 		],
 		"1.2.12": [
 			"The short description says what the hoe does to a patch, in plain words."
@@ -13,9 +13,6 @@
 		"1.2.11": [
 			"Its build waits for Pandorical's jar before compiling against it: village-quests brings Pandorical in as a subproject, and Gradle refused to compile against another task's output with no order named.",
 			"The demo's guide is Farmer as a villager, where npcd is installed."
-		],
-		"1.2.10": [
-			"Builds against Fabric API 0.168.0 and Loader 0.20.1, the suite's pin."
 		],
 		"1.2.9": [
 			"A wide hoe reach stops at the edge of what is loaded, instead of loading chunks past it to preview or work them.",
@@ -26,9 +23,6 @@
 			"Rain growing crops moves to Pandorical as a rule of the world, which this asks on as it always was here.",
 			"An older Pandorical no longer stops the server: rain growth is left off with a warning instead of the loader refusing to start."
 		],
-		"1.2.7": [
-			"Describes itself in one short line of what it adds."
-		],
 		"1.2.6": [
 			"Reach is no longer tagged treasure, matching the table that already offers it."
 		],
@@ -37,9 +31,6 @@
 		],
 		"1.2.4": [
 			"A demo to play in PvP Dimensions' onboarding."
-		],
-		"1.2.3": [
-			"Drop changelog notes for changes nothing in the game shows."
 		],
 		"1.2.0": [
 			"Reach can be had in survival: off the enchanting table, in loot, and in trades.",
