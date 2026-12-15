@@ -9,7 +9,7 @@
 		],
 		"1.2.11": [
 			"Its build waits for Pandorical's jar before compiling against it: village-quests brings Pandorical in as a subproject, and Gradle refused to compile against another task's output with no order named.",
-			"The demo's guide is Farmer as a villager, where npcd is installed."
+			"Farmer, a villager, meets you in its demo."
 		],
 		"1.2.9": [
 			"A wide hoe reach stops at the edge of what is loaded, instead of loading chunks past it to preview or work them."
@@ -21,7 +21,7 @@
 			"Reach is no longer tagged treasure, matching the table that already offers it."
 		],
 		"1.2.4": [
-			"A demo to play in PvP Dimensions' onboarding."
+			"A short demo to play, from Play demo on its page in the mod menu."
 		],
 		"1.2.0": [
 			"Reach can be had in survival: off the enchanting table, in loot, and in trades.",
