@@ -4,26 +4,26 @@ The hoe works a patch, not a block: till it, plant it, bone-meal it and harvest 
 
 ## How to use
 
-1. **Tilling** - Right-click on grass/dirt with a hoe to till the area
-2. **Planting** - Hold seeds in your off-hand and right-click farmland
-3. **Bonemealing** - Hold bone meal in your off-hand and right-click crops
-4. **Harvesting** - Right-click farmland with mature crops to harvest and replant
+1. **Tilling**: Right-click on grass/dirt with a hoe to till the area
+2. **Planting**: Hold seeds in your off-hand and right-click farmland
+3. **Bonemealing**: Hold bone meal in your off-hand and right-click crops
+4. **Harvesting**: Right-click farmland with mature crops to harvest and replant
 
 Actions happen one stage at a time in priority order: **Till > Plant > Bonemeal > Harvest**
 
 Hold **Sneak** to use vanilla single-block behavior.
 
-- **Sweet Berry Harvesting** - Pick berries without breaking the bush
-- **Vertical Crop Harvesting** - Sugar cane, bamboo, cactus, and kelp - harvest all above base
-- **Fortune Support** - Fortune enchantment on hoe increases crop drops
-- **Reach Enchantment** - New enchantment to increase hoe area (5 levels), from the enchanting table, librarian trades and loot chests
+- **Sweet Berry Harvesting**: Pick berries without breaking the bush
+- **Vertical Crop Harvesting**: sugar cane, bamboo, cactus and kelp harvest everything above the base
+- **Fortune Support**: Fortune enchantment on hoe increases crop drops
+- **Reach Enchantment**: New enchantment to increase hoe area (5 levels), from the enchanting table, librarian trades and loot chests
 
 ### Visual preview colors
 
-- **Brown** - Blocks that will be tilled
-- **Green** - Farmland that will be planted
-- **White** - Crops that will be bonemealed
-- **Gold** - Mature crops that will be harvested
+- **Brown**: Blocks that will be tilled
+- **Green**: Farmland that will be planted
+- **White**: Crops that will be bonemealed
+- **Gold**: Mature crops that will be harvested
 
 ## Area sizes by Reach level
 
@@ -46,7 +46,7 @@ With Pandorical on the server, a crop that can see the sky while it rains gets e
 
 ## Whole-plant crops
 
-Some modded crops are a plant rather than a row: one block holds the whole thing, breaking it is the harvest, and there is no seed to put back. Those are taken whole - drops and all, nothing replanted - instead of being harvested and re-sown the way a wheat row is.
+Some modded crops are a plant rather than a row: one block holds the whole thing, breaking it is the harvest, and there is no seed to put back. Those are taken whole (drops and all, nothing replanted), instead of being harvested and re-sown the way a wheat row is.
 
 ## Durability cost
 
@@ -54,9 +54,9 @@ Area actions cost **1 base + 1 per affected block** durability (configurable). C
 
 ## With other mods
 
-- **[Dirt Slab](https://github.com/fatlard1993/dirt-slab)** - The area tills dirt, grass, path and coarse dirt slabs the same way a single right-click on one does
-- **[Hemp Craft](https://github.com/fatlard1993/hemp-craft)** - A hemp plant is one of those whole-plant crops: the sweep takes the ones that are ripe or gone to seed, root and all, and leaves the ones still growing
-- **[Village Quests](https://github.com/fatlard1993/village-quests)** - A farmer takes apprentices: five lessons on the Reach enchantment, the off-hand, replanting and Fortune, berries and column crops, and what the wide swing costs a hoe, plus a sixth on the emerald hoe when Emerald Tools is installed. Finishing gets you sixteen bone meal
+- **[Dirt Slab](https://github.com/fatlard1993/dirt-slab)**: The area tills dirt, grass, path and coarse dirt slabs the same way a single right-click on one does
+- **[Hemp Craft](https://github.com/fatlard1993/hemp-craft)**: A hemp plant is one of those whole-plant crops: the sweep takes the ones that are ripe or gone to seed, root and all, and leaves the ones still growing
+- **[Village Quests](https://github.com/fatlard1993/village-quests)**: A farmer takes apprentices: five lessons on the Reach enchantment, the off-hand, replanting and Fortune, berries and column crops, and what the wide swing costs a hoe, plus a sixth on the emerald hoe when Emerald Tools is installed. Finishing gets you sixteen bone meal
 
 ## For server owners
 
@@ -68,7 +68,7 @@ A config file is created at `config/useful-hoe.json` on first run. With Pandoric
 
 | Field | Default | Description |
 |-------|---------|-------------|
-| `reach0` - `reach5` | See table above | Area `[width, depth]` per Reach enchantment level (max 32) |
+| `reach0` to `reach5` | See table above | Area `[width, depth]` per Reach enchantment level (max 32) |
 | `durabilityBaseCost` | `1` | Flat durability cost per area action |
 | `durabilityPerBlock` | `1` | Additional durability cost per affected block |
 | `particlePreviewEnabled` | `true` | Show colored particle preview when holding a hoe |
