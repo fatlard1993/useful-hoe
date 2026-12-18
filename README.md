@@ -15,10 +15,10 @@ Actions happen one stage at a time in priority order: **Till > Plant > Bonemeal 
 
 Hold **Sneak** to use vanilla single-block behavior.
 
-- **Sweet Berry Harvesting**: Pick berries without breaking the bush
-- **Vertical Crop Harvesting**: sugar cane, bamboo, cactus and kelp harvest everything above the base
-- **Fortune Support**: Fortune enchantment on hoe increases crop drops
-- **Reach Enchantment**: New enchantment to increase hoe area (5 levels), from the enchanting table, librarian trades and loot chests
+- **Sweet berry harvesting**: Pick berries without breaking the bush
+- **Vertical crop harvesting**: sugar cane, bamboo, cactus and kelp harvest everything above the base
+- **Fortune support**: Fortune enchantment on hoe increases crop drops
+- **Reach enchantment**: New enchantment to increase hoe area (5 levels), from the enchanting table, librarian trades and loot chests
 
 ### Visual preview colors
 
@@ -31,7 +31,7 @@ Hold **Sneak** to use vanilla single-block behavior.
 
 All hoes work the same way. Area size is determined by the **Reach** enchantment:
 
-| Reach Level | Area Size |
+| Reach level | Area size |
 |-------------|-----------|
 | None        | 1x1       |
 | I           | 1x3       |
@@ -58,11 +58,11 @@ Area actions cost **1 base + 1 per affected block** durability (configurable). C
 
 - **[Dirt Slab](https://github.com/fatlard1993/dirt-slab)**: The area tills dirt, grass, path and coarse dirt slabs the same way a single right-click on one does
 - **[Hemp Craft](https://github.com/fatlard1993/hemp-craft)**: A hemp plant is one of those whole-plant crops: the sweep takes the ones that are ripe or gone to seed, root and all, and leaves the ones still growing
-- **[Village Quests](https://github.com/fatlard1993/village-quests)**: A farmer takes apprentices: five lessons on the Reach enchantment, the off-hand, replanting and Fortune, berries and column crops, and what the wide swing costs a hoe, plus a sixth on the emerald hoe when Emerald Tools is installed. Finishing gets you sixteen bone meal
+- **[Village Quests](https://github.com/fatlard1993/village-quests)**: A farmer takes apprentices: five lessons on the Reach enchantment, the off-hand, replanting and Fortune, berries and column crops, and what the wide swing costs a hoe, plus a sixth on the emerald hoe when [Emerald Tools](https://github.com/fatlard1993/emerald-tools) is installed. Finishing gets you sixteen bone meal
 
 ## For server owners
 
-Server-side; works with vanilla clients, with no client mod required for multiplayer.
+Server-side, beside [Fabric API](https://modrinth.com/mod/fabric-api); works with vanilla clients, with no client mod required for multiplayer. [Pandorical](https://github.com/fatlard1993/pandorical) is optional, and brings the settings page and rain growth.
 
 ### Configuration
 
@@ -82,7 +82,7 @@ A config file is created at `config/useful-hoe.json` on first run. With Pandoric
 
 ### Rain growth
 
-This is now one of Pandorical's rules of the world, so it needs Pandorical on the server; Useful Hoe asks for it on, and an op can switch it off, or set its number of extra rolls (`rainGrowthTicks`, up to 8), on Pandorical's page of the mod menu. What counts is the block tag `#pandorical:rain_grown`, which takes in `#useful-hoe:rain_grown`, so a mod that ships a tag file for either keeps working.
+This is one of Pandorical's rules of the world, so it needs Pandorical on the server; Useful Hoe asks for it on, and an op can switch it off, or set its number of extra rolls (`rainGrowthTicks`, up to 8), on Pandorical's page of the mod menu. What counts is the block tag `#pandorical:rain_grown`, which takes in `#useful-hoe:rain_grown`, so a mod that ships a tag file for either keeps working.
 
 ### Whole-plant crops
 
