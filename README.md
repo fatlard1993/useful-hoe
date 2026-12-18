@@ -22,45 +22,11 @@ Hold **Sneak** to use vanilla single-block behavior.
 - **Fortune support**: Fortune enchantment on hoe increases crop drops
 - **Reach enchantment**: New enchantment to increase hoe area (5 levels), from the enchanting table, librarian trades and loot chests
 
-### Visual preview colors
+## Learn more
 
-- **Brown**: Blocks that will be tilled
-- **Green**: Farmland that will be planted
-- **White**: Crops that will be bonemealed
-- **Gold**: Mature crops that will be harvested
-
-## Area sizes by Reach level
-
-All hoes work the same way. Area size is determined by the **Reach** enchantment:
-
-| Reach level | Area size |
-|-------------|-----------|
-| None        | 1x1       |
-| I           | 1x3       |
-| II          | 4x4       |
-| III         | 4x9       |
-| IV          | 9x9       |
-| V           | 9x18      |
-
-These are the defaults. All sizes are configurable.
-
-## Rain growth
-
-With Pandorical on the server, a crop that can see the sky while it rains gets extra growth rolls each time the game random-ticks it (one by default). Each extra roll is the crop's own random tick, so light, moisture and spacing still decide whether it grows: rain makes the roll come round more often, it does not make a crop in the dark grow. Snow does not count.
-
-## Whole-plant crops
-
-Some modded crops are a plant rather than a row: one block holds the whole thing, breaking it is the harvest, and there is no seed to put back. Those are taken whole (drops and all, nothing replanted), instead of being harvested and re-sown the way a wheat row is.
-
-## Durability cost
-
-Area actions cost **1 base + 1 per affected block** durability (configurable). Creative mode does not consume durability.
-
-## With other mods
-
-- **[Dirt Slab](https://github.com/fatlard1993/dirt-slab)**: The area tills dirt, grass, path and coarse dirt slabs the same way a single right-click on one does
-- **[Hemp Craft](https://github.com/fatlard1993/hemp-craft)**: A hemp plant is one of those whole-plant crops: the sweep takes the ones that are ripe or gone to seed, root and all, and leaves the ones still growing
-- **[Village Quests](https://github.com/fatlard1993/village-quests)**: A farmer takes apprentices: five lessons on the Reach enchantment, the off-hand, replanting and Fortune, berries and column crops, and what the wide swing costs a hoe, plus a sixth on the emerald hoe when [Emerald Tools](https://github.com/fatlard1993/emerald-tools) is installed. Finishing gets you sixteen bone meal
+- [The area](docs/area.md): the preview colours, the area each Reach level works, and what a sweep costs the hoe.
+- [Rain and whole-plant crops](docs/crops.md): how rain brings a crop on, and the modded crops taken whole.
+- [With other mods](docs/other-mods.md): Dirt Slab, Hemp Craft, and the farmer's lessons with Village Quests.
 
 ## For server owners
 
@@ -72,7 +38,7 @@ A config file is created at `config/useful-hoe.json` on first run. With Pandoric
 
 | Field | Default | Description |
 |-------|---------|-------------|
-| `reach0` to `reach5` | See table above | Area `[width, depth]` per Reach enchantment level (max 32) |
+| `reach0` to `reach5` | See [table](docs/area.md#area-sizes-by-reach-level) | Area `[width, depth]` per Reach enchantment level (max 32) |
 | `durabilityBaseCost` | `1` | Flat durability cost per area action |
 | `durabilityPerBlock` | `1` | Additional durability cost per affected block |
 | `particlePreviewEnabled` | `true` | Show colored particle preview when holding a hoe |
