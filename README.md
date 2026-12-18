@@ -4,6 +4,8 @@
 
 The hoe works a patch, not a block: till it, plant it, bone-meal it and harvest it, a click each, with seeds or bone meal in your off hand.
 
+![Three square patches worked into a meadow, one hoe click each: a patch tilled to farmland, a patch sown with wheat seedlings, and a patch of ripe wheat](screenshots/hoe-patches.jpg)
+
 ## How to use
 
 1. **Tilling**: Right-click on grass/dirt with a hoe to till the area
