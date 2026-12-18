@@ -1,6 +1,6 @@
 # Useful Hoe
 
-<a href="https://fatlard1993.github.io/ender-index/mod/github/fatlard1993/useful-hoe"><img src="https://fatlard1993.github.io/ender-index/badge.svg" alt="Listed on ender index" height="20"></a>
+<a href="https://fatlard1993.github.io/ender-index/mod/github/fatlard1993/useful-hoe"><img src="https://fatlard1993.github.io/ender-index/badge.svg" alt="Get it on ender index"></a>
 
 The hoe works a patch, not a block: till it, plant it, bone-meal it and harvest it, a click each, with seeds or bone meal in your off hand.
 
