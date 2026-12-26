@@ -84,20 +84,20 @@ public final class HoeQuestRegistration {
 			lessons(),
 			new LessonApi.Openings(
 				LessonApi.lines(
-					"{former} is gone. They had you part-way through and the field does not care, but I do. ",
-					"You were learning off {former}, weren't you. I'd not have said a word while they were working. Since they aren't: ",
-					"*leans on the fence* {former}'s student. I know roughly where they had got you. "),
+					"{former} died, I'm afraid. I'll teach you the rest. ",
+					"You were learning from {former}, weren't you? I can take over from here. ",
+					"You're {former}'s student! I know what they'd taught you, so let's carry on. "),
 				LessonApi.lines(
-					"There's another when you want it. Field's not going anywhere.",
-					"*wipes hands* Next one whenever. Best done in the morning, mind.",
-					"One more waiting on you. No rush. Everything here takes the time it takes."),
+					"I've got another farming lesson for you, whenever you like!",
+					"Are you ready for your next lesson? Ask me for work.",
+					"There's one more thing I want to teach you about hoes."),
 				LessonApi.lines(
-					"{former} is gone. Their hoe is still against the shed wall where they left it.",
-					"You'll have heard about {former}. They were teaching you the wide swing, weren't they."),
+					"{former} died. Their hoe's still leaning against the shed.",
+					"Did you hear about {former}? They were teaching you, weren't they? I'm so sorry."),
 				LessonApi.lines(
-					"*watches you sneak past the seedlings* You knew to hold that. Most people learn it by ruining a row.",
-					"You've got a hoe on you and it's worn honest. That's a working tool, not a carried one.",
-					"{mentor} taught you. Thought as much. They always start people on the enchantment.")),
+					"You're good with a hoe! Somebody taught you well.",
+					"You walked around the crops, and not over them. I like that!",
+					"{mentor} taught you, didn't they? They're a very good farmer.")),
 			new LessonApi.Hooks() {
 				/**
 				 * The first lesson hands Reach over rather than asking for it.
@@ -118,11 +118,15 @@ public final class HoeQuestRegistration {
 				}
 
 				@Override
+				public boolean takesTheWork() {
+					return false;
+				}
+
+				@Override
 				public void onGraduate(ServerPlayer player, ServerLevel world, LessonApi.Teacher teacher) {
 					teacher.give(new ItemStack(Items.BONE_MEAL, 16));
-					teacher.says("Take the meal. You'll use it faster than you think now.");
-					teacher.laterInTheVillage("The east field has been turned end to end and nobody saw it being done. "
-						+ "There is one square by the gate left rough, where somebody stopped to think.", 0);
+					teacher.says("Here's some bone meal for your own farm. You've learned everything I know!");
+					teacher.laterInTheVillage("Somebody's dug the whole field, and it only took them a minute! I think it was {name}'s student.".replace("{name}", teacher.name()), 0);
 				}
 			}));
 	}
@@ -130,64 +134,44 @@ public final class HoeQuestRegistration {
 	private static List<LessonApi.Lesson> lessons() {
 		List<LessonApi.Lesson> lessons = new ArrayList<>(List.of(
 			new LessonApi.Lesson(
-				"You have been farming a square at a time like your grandfather. Bring me a hoe. Any hoe, I do not mind which, "
-					+ "and I will put the word on it myself. Until it has that word on it you are holding a stick with an edge.",
-				"bring {name} a hoe",
-				"Without that word on it, a hoe turns one square. That is the whole difference.",
-				"*takes it, turns it over, and sets a book down beside it* There. Reach. Put that on it at an anvil and understand "
-					+ "that this is the entire thing. A hoe with nothing on it works exactly as it always has, one square at a "
-					+ "time. Reach is what makes it a farming tool instead of a ground-breaking tool.",
-				"Five levels. The first gives you a strip of three, and the fifth gives you nine across and eighteen deep, which is more "
-					+ "field than you think until you are standing in it. And nothing but a hoe will take it, so do not waste the table "
-					+ "on your boots.",
-				Items.DIAMOND_HOE, HoeQuestRegistration::isHoe, 6),
+				"You can dig a whole strip of field with one click, if your hoe's got the Reach enchantment! Show me a hoe, any hoe, and I'll give you a Reach book.",
+				"show {name} a hoe",
+				"Put the Reach book on your hoe with an anvil!",
+				"Here's a Reach book. Put it on your hoe with an anvil. After that, one click digs lots of squares, and not only one.",
+				"There are five levels of Reach. The first digs a strip of three. The fifth digs nine across and eighteen long! It only goes on hoes.",
+				null, HoeQuestRegistration::isHoe, 6),
 
 			new LessonApi.Lesson(
-				"Sixteen bone meal. Do not ask me what for yet. I want it in your hand while I tell you where to put it, because "
-					+ "everyone puts it in the wrong one.",
-				"bring {name} sixteen bone meal",
-				"Off-hand. The hand you are not swinging with is the one that decides.",
-				"*takes it, then points at your other hand* That hand. Bone meal in the off-hand and one click feeds every growing "
-					+ "thing in the area. Seeds in that hand instead and the same click plants them. Empty, and it just breaks ground.",
-				"And it does one job per swing, in order: break the ground, then plant it, then feed it, then take it in. So the same "
-					+ "click on the same square does something different depending on what the field needs and what you are holding. "
-					+ "Four swings works a field from grass to harvest.",
+				"Today I'll teach you about planting. Would you show me 16 bone meal? You can keep it. You'll need it!",
+				"show {name} 16 bone meal",
+				"What you hold in your other hand decides what the hoe does.",
+				"Hold your hoe, and put the bone meal in your other hand. Now one click feeds all the crops around you! Put seeds in that hand instead, and one click plants them.",
+				"It does one job for each click. First it digs the ground, then it plants, then it feeds, and then it harvests. So four clicks can do a whole field!",
 				Items.BONE_MEAL, atLeast(Items.BONE_MEAL, 16), 6),
 
 			new LessonApi.Lesson(
-				"Thirty-two wheat. And when you cut it, watch the ground behind you rather than the crop in your hand.",
-				"bring {name} thirty-two wheat",
-				"It puts the seed back as it takes the crop. You never replant a row again.",
-				"*sets it aside without counting* You saw it. It replants behind you. Takes the wheat, puts the seed back in the "
-					+ "worked ground, and moves on. That is the single largest hour of the farming year, gone.",
-				"And here is the one nobody works out: Fortune. On a hoe. It has always been allowed and it has never meant anything, "
-					+ "because a hoe never harvested anything before. Put Fortune on the hoe you swing and the field gives more every "
-					+ "time you cut it.",
+				"Harvest some wheat with your hoe, and watch the ground behind you! Then come and show me 32 wheat.",
+				"show {name} 32 wheat",
+				"The hoe plants the seeds again for you!",
+				"Did you see it? When you harvest with your hoe, it plants the seeds again behind you. You never have to do it yourself!",
+				"And here's a good trick. Put Fortune on your hoe, and you'll get more from every harvest.",
 				Items.WHEAT, atLeast(Items.WHEAT, 32), 8),
 
 			new LessonApi.Lesson(
-				"Eight sweet berries. Off a bush, and I want the bush still standing when you are done, which if you use the hoe it "
-					+ "will be.",
-				"bring {name} eight sweet berries",
-				"The bush is still standing. It picks rather than clears.",
-				"*checks them over* No leaves in with them. Good. The hoe picks a berry bush instead of tearing it out, which is more "
-					+ "than can be said for how most people harvest them.",
-				"Same manners with anything that grows in a column. Cane, bamboo, cactus, kelp. One swing takes everything above the "
-					+ "root and leaves the root in the ground. You never have to work out where to cut, which is the part people get "
-					+ "wrong and then wonder why the cane stopped coming.",
+				"Your hoe can pick berries, and it doesn't hurt the bush. Would you pick some and show me 8 sweet berries?",
+				"show {name} 8 sweet berries",
+				"The hoe picks the berries and leaves the bush.",
+				"The hoe picks the berries, and the bush stays where it is. So you can come back for more!",
+				"It works on sugar cane, bamboo, cactus and kelp too. The hoe cuts the top off and leaves the bottom, so they always grow back.",
 				Items.SWEET_BERRIES, atLeast(Items.SWEET_BERRIES, 8), 8),
 
 			new LessonApi.Lesson(
-				"Bring me a hoe you have actually worn down. Not a new one. I want to see the damage on it. If you have been swinging "
-					+ "wide you will not have to go looking.",
-				"bring {name} a worn hoe",
-				"One for the swing, and one for every block it touched.",
-				"*thumbs the edge* There it is. That is what the wide swing costs: one off the tool for the swing, and one more for "
-					+ "every single block it reached. Usually. A full nine by eighteen over open ground is most of two hundred, in one "
-					+ "click, and people cannot understand why their good hoe died in a week.",
-				"So hold sneak when you want one square and mean it. That puts you back to the old way on purpose. And think harder "
-					+ "than you have been about what the hoe is made of. A tool you cannot keep sharp is a tool you stop reaching for.",
-				Items.DIAMOND_HOE, stack -> isHoe(stack) && stack.isDamaged(), 10)));
+				"Have you got a hoe that's a bit worn? Show it to me, and I'll tell you why it wears out so fast.",
+				"show {name} a hoe that's been used",
+				"Every block you dig wears the hoe a little.",
+				"Your hoe gets a bit more worn for every block it digs. If one click digs a hundred blocks, that's a lot of wear! So a big field can use up a hoe very quickly.",
+				"Sneak when you only want to do one square. That saves your hoe! And use a strong one, with Unbreaking or Mending on it if you can.",
+				null, stack -> isHoe(stack) && stack.isDamaged(), 10)));
 
 		if (EMERALD_TOOLS) lessons.add(emeraldLesson());
 		return List.copyOf(lessons);
@@ -203,17 +187,12 @@ public final class HoeQuestRegistration {
 	 */
 	private static LessonApi.Lesson emeraldLesson() {
 		return new LessonApi.Lesson(
-			"One last thing, and it is the one I would have told you first if you would have listened. Bring me an emerald hoe. Yes, "
-				+ "emerald. I know what it looks like on the rack next to netherite. Bring it and I will tell you why the rack is wrong.",
-			"bring {name} an emerald hoe",
-			"It takes an enchantment better than netherite does. That is the whole reason.",
-			"*weighs it, unimpressed on purpose* Lasts longer than diamond and not as long as netherite, and neither of those is why "
-				+ "you want it. It takes an enchantment better than either. Better than anything you would actually carry. Only gold "
-				+ "does better and a gold hoe is gone in an afternoon.",
-			"Which is the answer to everything I have told you. The whole mod is behind one enchantment and the top level of it is a "
-				+ "dear roll, and a tool that takes enchantment well is a tool that will actually offer you the wide swing. And it is "
-				+ "made of the stuff. Turn enough ground with it and now and again it hands you one back out of the soil. Not often. "
-				+ "I have had three in my life and I remember all three.",
+			"This is my last lesson! Would you make an emerald hoe and show it to me? You can keep it. I'll tell you why it's my favorite.",
+			"show {name} an emerald hoe",
+			"Emerald hoes get better enchantments than diamond or netherite.",
+			"An emerald hoe lasts longer than a diamond one, but not as long as a netherite one. The best thing about it is the enchanting table. "
+				+ "It gets better enchantments than either of them! Gold's even better for that, but gold hoes break so fast.",
+			"So if you want a high level of Reach, try an emerald hoe. And now and then, when you dig with it, you'll find an emerald in the ground!",
 			null, stack -> {
 				Item hoe = emeraldHoe();
 				return hoe != null && stack.is(hoe);
