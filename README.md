@@ -30,7 +30,7 @@ Hold **Sneak** to use vanilla single-block behavior.
 
 ## For server owners
 
-Server-side, beside [Fabric API](https://modrinth.com/mod/fabric-api); works with vanilla clients, with no client mod required for multiplayer. [Pandorical](https://github.com/fatlard1993/pandorical) is optional, and brings the settings page and rain growth.
+Server-side, beside [Fabric API](https://modrinth.com/mod/fabric-api); works with vanilla clients on a server without Pandorical. [Pandorical](https://github.com/fatlard1993/pandorical) is optional, and brings the settings page and rain growth; with it on the server, every Java player needs it to join.
 
 ### Configuration
 
