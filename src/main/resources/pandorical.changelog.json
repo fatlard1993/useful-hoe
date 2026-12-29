@@ -4,6 +4,9 @@
 	],
 	"group": "Food and farming",
 	"versions": {
+		"1.2.19": [
+			"Ripe nether wart harvested with a hoe drops, and one goes back in the soul sand."
+		],
 		"1.2.18": [
 			"The farmer's hoe lessons are in plain words, and you keep everything you show them."
 		],
