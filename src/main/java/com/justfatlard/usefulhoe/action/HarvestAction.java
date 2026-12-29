@@ -7,6 +7,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.CropBlock;
+import net.minecraft.world.level.block.NetherWartBlock;
 import net.minecraft.world.level.block.SweetBerryBushBlock;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -150,8 +151,9 @@ public final class HarvestAction {
 				cropState, serverWorld, cropPos, null, player, player.getMainHandItem()
 			);
 
-			// Withhold one seed from the drops for replanting
-			Item seedItem = SeedRegistry.getSeedFor(cropBlock);
+			// Withhold one seed from the drops for replanting, from a crop that will be replanted
+			boolean replants = cropBlock instanceof CropBlock || cropBlock instanceof NetherWartBlock;
+			Item seedItem = replants ? SeedRegistry.getSeedFor(cropBlock) : null;
 			ItemStack seedFromDrops = ItemStack.EMPTY;
 
 			for (ItemStack drop : drops) {
@@ -165,9 +167,10 @@ public final class HarvestAction {
 			world.destroyBlock(cropPos, false, player, DESTROY_UPDATE_LIMIT);
 
 			// Replant
-			if (cropBlock instanceof CropBlock) {
+			if (replants) {
 				Block offHandCrop = SeedRegistry.getCropFor(offHand.getItem());
-				if (offHandCrop != null) {
+				// Wart grows in soul sand and nothing else does, so what is in hand may not take here
+				if (offHandCrop != null && offHandCrop.defaultBlockState().canSurvive(world, cropPos)) {
 					BlockState newCrop = offHandCrop.defaultBlockState();
 					world.setBlockAndUpdate(cropPos, newCrop);
 					if (!player.isCreative()) {
